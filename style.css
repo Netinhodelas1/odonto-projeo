@@ -1,0 +1,363 @@
+/* 1. RESET E CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8fafc; /* Fundo levemente acinzentado/azuladinho para dar contraste */
+    color: #334155;            /* Texto escuro, mas suave para leitura */
+}
+
+/* 2. CONFIGURAÇÃO DO TOPO (HEADER) */
+.main-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.logo-text strong {
+    color: #0f172a;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.logo-text span {
+    color: #0284c7; /* Azul celeste profissional */
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* CONTATO DO TOPO */
+.header-contact {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.phone-number {
+    font-weight: 600;
+    color: #475569;
+}
+
+.btn-whatsapp-top {
+    background-color: #10b981; /* Verde WhatsApp */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.btn-whatsapp-top:hover {
+    background-color: #059669;
+}
+
+/* 3. SEÇÃO PRINCIPAL (HERO) */
+.hero-section {
+    background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%); /* Degradê suave igual ao da imagem */
+    padding: 80px 0;
+}
+
+.hero-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    color: #0f172a;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content .highlight {
+    color: #0284c7; /* Destaca o "Centro de Caxias" em azul */
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #475569;
+    margin-bottom: 35px;
+}
+
+/* BOTÃO DE AÇÃO PRINCIPAL */
+.btn-hero-cta {
+    display: inline-block;
+    background-color: #10b981;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+    transition: transform 0.2s, background 0.3s;
+}
+
+.btn-hero-cta:hover {
+    background-color: #059669;
+    transform: translateY(-2px); /* Efeito sutil de flutuar ao passar o mouse */
+}
+
+/* IMAGEM DA DIREITA */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* Criamos um quadrado cinza temporário para simular a foto dos dentistas */
+.image-placeholder {
+    width: 100%;
+    max-width: 500px;
+    height: 380px;
+    background-color: #cbd5e1;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+/* Mensagem amigável dentro do espaço da imagem */
+.image-placeholder::after {
+    content: "Espaço para a foto da equipe (Sorriso)";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #64748b;
+    font-weight: 500;
+    text-align: center;
+}
+/* 4. CARTÕES FLUTUANTES DO HERO */
+.hero-cards-container {
+    display: flex;
+    gap: 15px;         /* Espaço entre um cartão e outro */
+    margin-top: 40px;  /* Afasta os cartões do botão de cima */
+}
+
+.service-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;         /* Espaço entre o emoji e o texto */
+    flex: 1;           /* Força todos os cartões a terem exatamente o mesmo tamanho */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+/* Efeito interativo quando o paciente passa o mouse no cartão */
+.service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    border-color: #bae6fd; /* Borda ganha um tom azul sutil no hover */
+}
+
+.card-icon {
+    font-size: 24px;
+    background-color: #f0f9ff; /* Fundo azul bem clarinho redondo para o ícone */
+    padding: 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-text h3 {
+    font-size: 14px;
+    color: #0f172a;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.card-text p {
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 0; /* Remove a margem padrão para não quebrar o alinhamento */
+}
+/* 5. SEÇÃO DE SERVIÇOS (GRID) */
+.services-section {
+    background-color: #ffffff; /* Fundo branco para contrastar com o fundo azulado do Hero */
+    padding: 100px 0;
+}
+
+.services-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Cabeçalho da Seção */
+.services-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.services-header h2 {
+    font-size: 32px;
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+
+.services-header p {
+    font-size: 16px;
+    color: #64748b;
+    max-width: 600px;
+    margin: 0 auto; /* Centraliza o texto curto */
+}
+
+/* A Grade de Blocos */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Cria 4 colunas perfeitamente iguais */
+    gap: 30px; /* Espaço entre as caixas */
+}
+
+.grid-item {
+    background-color: #f8fafc; /* Fundo cinza bem clarinho */
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 30px 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Efeito ao passar o mouse */
+.grid-item:hover {
+    transform: translateY(-5px);
+    background-color: #ffffff; /* O fundo fica branco no hover */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+    border-color: #bae6fd;
+}
+
+.grid-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.grid-item h3 {
+    font-size: 18px;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.grid-item p {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.6;
+}
+/* 6. RODAPÉ (FOOTER) */
+.main-footer {
+    background-color: #0f172a; /* Azul escuro quase preto, super corporativo */
+    color: #94a3b8;            /* Texto claro acinzentado para dar leitura suave */
+    padding: 60px 0 20px 0;
+}
+
+.footer-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.footer-container h3, .footer-container h4 {
+    color: #ffffff; /* Títulos em branco para destacar */
+    margin-bottom: 15px;
+}
+
+.footer-info, .footer-address, .footer-cta {
+    flex: 1;
+}
+
+.footer-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.working-hours p, .footer-address p, .footer-cta p {
+    font-size: 14px;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.working-hours h4, .footer-address h4, .footer-cta h4 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Botão do Rodapé */
+.btn-whatsapp-footer {
+    display: inline-block;
+    background-color: #10b981;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 15px;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.btn-whatsapp-footer:hover {
+    background-color: #059669;
+}
+
+/* Linha dos Direitos Autorais */
+.footer-bottom {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid #334155;
+    text-align: center;
+    font-size: 12px;
+}
